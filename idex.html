@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dua ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            transition: background 1s ease;
+        }
+        
+        /* Page 1 - Cake Cutting */
+        #page1 {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #d32f2f;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px pink; }
+            to { text-shadow: 0 0 20px #ff69b4, 0 0 30px red; }
+        }
+        
+        .instructions {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        
+        .cake-container {
+            position: relative;
+            margin: 20px 0 40px;
+        }
+        
+        .cake {
+            width: 300px;
+            height: 300px;
+            background: url('https://i.imgur.com/ZUj5q0z.png') center/contain no-repeat;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+            transition: transform 0.3s ease;
+        }
+        
+        .cake:hover {
+            transform: scale(1.05);
+        }
+        
+        .knife {
+            position: absolute;
+            top: 50%;
+            right: -50px;
+            width: 80px;
+            height: 80px;
+            background: url('https://i.imgur.com/wl3Dq7d.png') center/contain no-repeat;
+            transform: translateY(-50%) rotate(0deg);
+            z-index: 4;
+            transition: transform 1s ease;
+        }
+        
+        .cutting .knife {
+            transform: translateY(-50%) rotate(-90deg);
+            animation: cut 1.5s forwards;
+        }
+        
+        @keyframes cut {
+            0% { right: -50px; }
+            100% { right: 150px; }
+        }
+        
+        .cut-cake {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.imgur.com/8N8u3XH.png') center/contain no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease 1.5s;
+            z-index: 6;
+        }
+        
+        .cutting .cut-cake {
+            opacity: 1;
+        }
+        
+        .cake-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .cake-emoji {
+            position: absolute;
+            font-size: 30px;
+            animation: floatUp 5s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Page 2 - Hearts */
+        #page2 {
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .birthday-wish {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            z-index: 15;
+        }
+        
+        .birthday-wish h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .birthday-wish p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4081;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .music-control i {
+            font-size: 24px;
+            color: #fff;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .title, .birthday-wish h1 {
+                font-size: 2.5rem;
+            }
+            
+            .instructions {
+                font-size: 1.2rem;
+            }
+            
+            .cake {
+                width: 250px;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title, .birthday-wish h1 {
+                font-size: 2rem;
+            }
+            
+            .cake {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Cake Cutting -->
+    <div id="page1">
+        <h1 class="title">Happy Birthday Dua! 🎂</h1>
+        <p class="instructions">Tap the cake to cut it and start the celebration!</p>
+        
+        <div class="cake-container">
+            <div class="cake" id="cake">
+                <div class="knife" id="knife"></div>
+                <div class="cut-cake" id="cutCake"></div>
+                <div class="cake-emojis" id="cakeEmojis"></div>
+            </div>
+        </div>
+        
+        <p class="instructions">Make a wish and blow out the candles! 🕯️</p>
+    </div>
+    
+    <!-- Page 2: Hearts and Wishes -->
+    <div id="page2">
+        <div class="birthday-wish">
+            <h1>Happy Birthday Dua! 💖</h1>
+            <p>On your special day, I wish you all the happiness in the world.</p>
+            <p>You deserve the best, today and always.</p>
+            <p>May this year bring you joy, success, and unforgettable moments.</p>
+            <p>With all my love,</p>
+            <p>Your Babes ❤️</p>
+        </div>
+        <div class="hearts-container" id="heartsContainer"></div>
+    </div>
+    
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-play" id="playIcon"></i>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // DOM Elements
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const cake = document.getElementById('cake');
+        const knife = document.getElementById('knife');
+        const cutCake = document.getElementById('cutCake');
+        const cakeEmojis = document.getElementById('cakeEmojis');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const musicControl = document.getElementById('musicControl');
+        const playIcon = document.getElementById('playIcon');
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        
+        // Cake cutting animation
+        cake.addEventListener('click', () => {
+            // Add cutting class for animation
+            cake.classList.add('cutting');
+            
+            // Create cake emojis
+            createCakeEmojis();
+            
+            // Play cutting sound
+            const cutSound = new Audio('https://www.soundjay.com/misc/sounds/cutting-1.mp3');
+            cutSound.play();
+            
+            // Transition to page 2 after animations
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'flex';
+                createHearts();
+            }, 3500);
+        });
+        
+        // Create floating cake emojis
+        function createCakeEmojis() {
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.classList.add('cake-emoji');
+                emoji.innerHTML = '🎂';
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.top = '100vh';
+                emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                emoji.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                emoji.style.animationDelay = (Math.random() * 2) + 's';
+                cakeEmojis.appendChild(emoji);
+            }
+        }
+        
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Music control
+        let isPlaying = false;
+        birthdayMusic.volume = 0.3;
+        
+        musicControl.addEventListener('click', () => {
+            if (isPlaying) {
+                birthdayMusic.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            } else {
+                birthdayMusic.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // Start music when user interacts with page
+        document.body.addEventListener('click', function initAudio() {
+            if (!isPlaying) {
+                birthdayMusic.play()
+                    .then(() => {
+                        isPlaying = true;
+                        playIcon.classList.remove('fa-play');
+                        playIcon.classList.add('fa-pause');
+                    })
+                    .catch(e => {
+                        console.log("Autoplay was prevented");
+                    });
+                document.body.removeEventListener('click', initAudio);
+            }
+        });
+    </script>
+</body>
+  </html>
